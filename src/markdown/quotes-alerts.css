@@ -27,7 +27,8 @@
     background-color: transparent;
 }
 
-.theme-light .markdown-source-view.mod-cm6 .HyperMD-quote::before {
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-quote::before,
+.theme-light .markdown-source-view.mod-cm6 .cm-blockquote-border {
     border-left-width: 0.25em;
     border-left-color: var(--gh-border-default);
 }
@@ -87,6 +88,14 @@
 .theme-light .callout[data-callout="caution"] .callout-icon svg {
     width: 16px;
     height: 16px;
+}
+
+.theme-light .callout[data-callout="note"] .callout-fold,
+.theme-light .callout[data-callout="tip"] .callout-fold,
+.theme-light .callout[data-callout="important"] .callout-fold,
+.theme-light .callout[data-callout="warning"] .callout-fold,
+.theme-light .callout[data-callout="caution"] .callout-fold {
+    color: inherit;
 }
 
 .theme-light .callout[data-callout="note"] .callout-content,

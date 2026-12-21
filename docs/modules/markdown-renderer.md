@@ -28,3 +28,4 @@ Markdown 渲染层完全独立编写，严格对齐 GitHub 官方 Primer Light D
 ## 任务索引
 
 - [任务 001：构建 Obsidian GitHub Strict Light 主题](../tasks/001-20261222-obsidian-github-theme.md)：从零编写全部 7 个 GitHub Light Default Markdown 模块。
+- [任务 002：修复实时预览表格换行、间距及全模式数字序号颜色](../tasks/002-20261222-live-preview-tables-and-list-markers.md)：修复 Live Preview 表格双重内边距与自动换行，并将全模式列表序号统一为 GitHub 正文主色。

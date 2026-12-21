@@ -768,7 +768,7 @@ select:focus,
     --gh-syntax-comment: #59636e;
     --gh-syntax-constant: #0550ae;
     --gh-syntax-entity: #6639ba;
-    --gh-syntax-entity-tag: #0550ae;
+    --gh-syntax-entity-tag: #116329;
     --gh-syntax-keyword: #cf222e;
     --gh-syntax-string: #0a3069;
     --gh-syntax-variable: #953800;
@@ -788,8 +788,40 @@ select:focus,
     --file-line-width: var(--gh-content-max-width);
     --p-spacing: 16px;
     --heading-spacing: 24px;
+    --h1-size: 2em;
+    --h2-size: 1.5em;
+    --h3-size: 1.25em;
+    --h4-size: 1em;
+    --h5-size: 0.875em;
+    --h6-size: 0.85em;
+    --h1-weight: 600;
+    --h2-weight: 600;
+    --h3-weight: 600;
+    --h4-weight: 600;
+    --h5-weight: 600;
+    --h6-weight: 600;
+    --h1-line-height: var(--gh-heading-line-height);
+    --h2-line-height: var(--gh-heading-line-height);
+    --h3-line-height: var(--gh-heading-line-height);
+    --h4-line-height: var(--gh-heading-line-height);
+    --h5-line-height: var(--gh-heading-line-height);
+    --h6-line-height: var(--gh-heading-line-height);
+    --h1-color: var(--gh-fg-default);
+    --h2-color: var(--gh-fg-default);
+    --h3-color: var(--gh-fg-default);
+    --h4-color: var(--gh-fg-default);
+    --h5-color: var(--gh-fg-default);
+    --h6-color: var(--gh-fg-muted);
+    --inline-title-size: 2em;
+    --inline-title-weight: 600;
+    --inline-title-line-height: var(--gh-heading-line-height);
+    --inline-title-margin-bottom: 16px;
+    --inline-title-color: var(--gh-fg-default);
     --list-spacing: 0.25em;
     --list-indent: 2em;
+    --list-marker-color: var(--gh-fg-default);
+    --list-marker-color-hover: var(--gh-fg-default);
+    --list-marker-color-collapsed: var(--gh-fg-accent);
     --indentation-guide-width: 1px;
     --indentation-guide-color: var(--gh-border-muted);
     --indentation-guide-color-active: var(--gh-border-default);
@@ -829,7 +861,10 @@ select:focus,
     --table-header-background: var(--gh-bg-default);
     --table-header-weight: 600;
     --table-row-alt-background: var(--gh-bg-muted);
+    --table-row-background-hover: transparent;
     --table-line-height: var(--gh-line-height);
+    --table-white-space: normal;
+    --table-column-max-width: none;
 
     --checkbox-size: 14px;
     --checkbox-radius: 3px;
@@ -887,20 +922,29 @@ select:focus,
     margin-top: 0;
 }
 
-/* Links */
+/* Links (GitHub: no underline at rest, underline on hover, no external icon) */
 .theme-light .markdown-rendered a,
 .theme-light .markdown-rendered a.external-link,
 .theme-light .markdown-source-view.mod-cm6 .cm-url,
-.theme-light .markdown-source-view.mod-cm6 .cm-link {
+.theme-light .markdown-source-view.mod-cm6 .cm-link,
+.theme-light .markdown-source-view.mod-cm6 .cm-url .cm-underline,
+.theme-light .markdown-source-view.mod-cm6 .cm-link .cm-underline {
     color: var(--gh-fg-accent);
     text-decoration: none;
     background-color: transparent;
 }
 
+.theme-light .markdown-rendered a.external-link {
+    background-image: none;
+    padding-inline-end: 0;
+}
+
 .theme-light .markdown-rendered a:hover,
 .theme-light .markdown-rendered a.external-link:hover,
 .theme-light .markdown-source-view.mod-cm6 .cm-url:hover,
-.theme-light .markdown-source-view.mod-cm6 .cm-link:hover {
+.theme-light .markdown-source-view.mod-cm6 .cm-link:hover,
+.theme-light .markdown-source-view.mod-cm6 .cm-url:hover .cm-underline,
+.theme-light .markdown-source-view.mod-cm6 .cm-link:hover .cm-underline {
     text-decoration: underline;
     text-underline-offset: 0.2rem;
 }
@@ -927,8 +971,9 @@ select:focus,
     color: inherit;
 }
 
-/* Keyboard keys (<kbd>) */
-.theme-light .markdown-rendered kbd {
+/* Keyboard keys (<kbd>) — Reading View & Live Preview */
+.theme-light .markdown-rendered kbd,
+.theme-light .markdown-source-view.mod-cm6 kbd {
     display: inline-block;
     padding: 3px 5px;
     font-family: var(--gh-font-mono);
@@ -1044,64 +1089,51 @@ select:focus,
     font-weight: 600;
 }
 
-/* Live Preview (CodeMirror 6) heading parity */
+/* Live Preview (CodeMirror 6) heading parity
+ * IMPORTANT: Set font-size only on .HyperMD-header-N (line container) and
+ * inherit on inner .cm-header-N spans to prevent em compounding.
+ */
 .theme-light .markdown-source-view.mod-cm6 .HyperMD-header {
     font-family: var(--gh-font-sans);
     font-weight: 600;
     line-height: var(--gh-heading-line-height);
     color: var(--gh-fg-default);
-    padding-top: 12px;
+    padding-top: 16px;
     padding-bottom: 4px;
 }
 
-.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-1,
-.theme-light .markdown-source-view.mod-cm6 .cm-header-1 {
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header .cm-header {
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-1 {
     font-size: 2em;
-    font-weight: 600;
-    line-height: var(--gh-heading-line-height);
-}
-
-.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-1 {
     padding-bottom: 0.3em;
-    margin-bottom: 8px;
     border-bottom: 1px solid var(--gh-border-muted);
 }
 
-.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-2,
-.theme-light .markdown-source-view.mod-cm6 .cm-header-2 {
+.theme-light .markdown-source-view.mod-cm6 .cm-line.HyperMD-header-2 {
     font-size: 1.5em;
-    font-weight: 600;
-    line-height: var(--gh-heading-line-height);
-}
-
-.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-2 {
     padding-bottom: 0.3em;
-    margin-bottom: 8px;
     border-bottom: 1px solid var(--gh-border-muted);
 }
 
-.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-3,
-.theme-light .markdown-source-view.mod-cm6 .cm-header-3 {
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-3 {
     font-size: 1.25em;
-    font-weight: 600;
 }
 
-.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-4,
-.theme-light .markdown-source-view.mod-cm6 .cm-header-4 {
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-4 {
     font-size: 1em;
-    font-weight: 600;
 }
 
-.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-5,
-.theme-light .markdown-source-view.mod-cm6 .cm-header-5 {
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-5 {
     font-size: 0.875em;
-    font-weight: 600;
 }
 
-.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-6,
-.theme-light .markdown-source-view.mod-cm6 .cm-header-6 {
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-6 {
     font-size: 0.85em;
-    font-weight: 600;
     color: var(--gh-fg-muted);
 }
 
@@ -1160,11 +1192,12 @@ select:focus,
 
 .theme-light .markdown-rendered pre > code {
     display: inline;
-    max-width: auto;
+    max-width: none;
     padding: 0;
     margin: 0;
     overflow: visible;
     line-height: inherit;
+    white-space: pre;
     word-wrap: normal;
     background-color: transparent;
     border: 0;
@@ -1206,13 +1239,13 @@ select:focus,
 .theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
     border-top-left-radius: var(--gh-radius-md);
     border-top-right-radius: var(--gh-radius-md);
-    padding-top: 12px;
+    padding-top: 16px;
 }
 
 .theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
     border-bottom-left-radius: var(--gh-radius-md);
     border-bottom-right-radius: var(--gh-radius-md);
-    padding-bottom: 12px;
+    padding-bottom: 16px;
 }
 
 .theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .cm-formatting-code-block,
@@ -1370,6 +1403,16 @@ select:focus,
     list-style-type: lower-alpha;
 }
 
+/* List markers — GitHub uses default foreground color in all modes */
+.theme-light .markdown-rendered ol > li::marker,
+.theme-light .markdown-rendered ul > li::marker,
+.theme-light .markdown-source-view.mod-cm6 .cm-formatting-list,
+.theme-light .markdown-source-view.mod-cm6 .cm-formatting-list-ol,
+.theme-light .markdown-source-view.mod-cm6 .cm-formatting-list-ul,
+.theme-light .markdown-source-view.mod-cm6 .list-number {
+    color: var(--gh-fg-default);
+}
+
 /* Task lists (GitHub does NOT strike through completed task items) */
 .theme-light .markdown-rendered ul.contains-task-list {
     padding-left: 2em;
@@ -1393,6 +1436,9 @@ select:focus,
     border: 1px solid var(--gh-border-default);
     background-color: var(--gh-bg-default);
     vertical-align: middle;
+    position: relative;
+    top: -1px;
+    margin-top: 0;
     margin-inline-end: 0.45em;
     transition: background-color 80ms ease, border-color 80ms ease;
 }
@@ -1402,51 +1448,103 @@ select:focus,
     border-color: var(--gh-fg-accent);
 }
 
-/* GFM Tables — Reading View */
-.theme-light .markdown-rendered table {
+/* GFM Tables — Reading View ONLY (.markdown-preview-view) */
+.theme-light .markdown-preview-view table {
     border-spacing: 0;
     border-collapse: collapse;
     display: block;
     width: max-content;
     max-width: 100%;
-    overflow: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
     margin-top: 0;
     margin-bottom: 16px;
 }
 
-.theme-light .markdown-rendered table th,
-.theme-light .markdown-rendered table td,
-.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table th,
-.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table td {
+.theme-light .markdown-preview-view table th,
+.theme-light .markdown-preview-view table td {
     padding: 6px 13px;
     border: 1px solid var(--gh-border-default);
     line-height: var(--gh-line-height);
+    overflow-wrap: break-word;
 }
 
-.theme-light .markdown-rendered table th,
+.theme-light .markdown-preview-view table th,
 .theme-light .markdown-source-view.mod-cm6 .cm-table-widget table th {
     font-weight: 600;
     background-color: var(--gh-bg-default);
     color: var(--gh-fg-default);
 }
 
-.theme-light .markdown-rendered table tr,
+.theme-light .markdown-preview-view table tr,
 .theme-light .markdown-source-view.mod-cm6 .cm-table-widget table tr {
     background-color: var(--gh-bg-default);
     border-top: 1px solid var(--gh-border-muted);
 }
 
-.theme-light .markdown-rendered table tbody tr:nth-child(2n),
+.theme-light .markdown-preview-view table tbody tr:nth-child(2n),
 .theme-light .markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:nth-child(2n) {
     background-color: var(--gh-bg-muted);
 }
 
-/* Keep Live Preview table widget interactive layout intact */
+/* GFM Tables — Live Preview (CodeMirror 6 table widget) */
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget {
+    max-width: 100%;
+    margin: 0;
+    overflow: visible;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget .table-wrapper {
+    max-width: 100%;
+    overflow: visible;
+}
+
 .theme-light .markdown-source-view.mod-cm6 .cm-table-widget table {
+    display: table;
+    overflow: visible;
+    width: auto;
+    max-width: 100%;
+    table-layout: auto;
     border-spacing: 0;
     border-collapse: collapse;
-    margin-top: 0;
-    margin-bottom: 16px;
+    margin: 0;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table th,
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table td {
+    padding: 0;
+    border: 1px solid var(--gh-border-default);
+    line-height: var(--gh-line-height);
+    vertical-align: top;
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+    padding: 6px 13px;
+    min-height: 0;
+    line-height: var(--gh-line-height);
+    white-space: normal;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget .cm-scroller {
+    line-height: var(--gh-line-height);
+    overflow: visible;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget .cm-content {
+    padding: 0;
+    min-height: 0;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget .cm-line {
+    padding: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
 /* Horizontal rules */
@@ -1533,7 +1631,8 @@ select:focus,
     background-color: transparent;
 }
 
-.theme-light .markdown-source-view.mod-cm6 .HyperMD-quote::before {
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-quote::before,
+.theme-light .markdown-source-view.mod-cm6 .cm-blockquote-border {
     border-left-width: 0.25em;
     border-left-color: var(--gh-border-default);
 }
@@ -1593,6 +1692,14 @@ select:focus,
 .theme-light .callout[data-callout="caution"] .callout-icon svg {
     width: 16px;
     height: 16px;
+}
+
+.theme-light .callout[data-callout="note"] .callout-fold,
+.theme-light .callout[data-callout="tip"] .callout-fold,
+.theme-light .callout[data-callout="important"] .callout-fold,
+.theme-light .callout[data-callout="warning"] .callout-fold,
+.theme-light .callout[data-callout="caution"] .callout-fold {
+    color: inherit;
 }
 
 .theme-light .callout[data-callout="note"] .callout-content,
@@ -1770,6 +1877,8 @@ select:focus,
 .theme-light .markdown-source-view.mod-cm6 .cm-hashtag {
     font-size: 12px;
     font-weight: 500;
+    line-height: 1.5;
+    vertical-align: middle;
     color: var(--gh-fg-accent);
     background-color: var(--gh-bg-accent-muted);
     padding-top: 0.15em;

@@ -61,6 +61,8 @@
 .theme-light .markdown-source-view.mod-cm6 .cm-hashtag {
     font-size: 12px;
     font-weight: 500;
+    line-height: 1.5;
+    vertical-align: middle;
     color: var(--gh-fg-accent);
     background-color: var(--gh-bg-accent-muted);
     padding-top: 0.15em;

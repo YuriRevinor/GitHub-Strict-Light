@@ -48,11 +48,12 @@
 
 .theme-light .markdown-rendered pre > code {
     display: inline;
-    max-width: auto;
+    max-width: none;
     padding: 0;
     margin: 0;
     overflow: visible;
     line-height: inherit;
+    white-space: pre;
     word-wrap: normal;
     background-color: transparent;
     border: 0;
@@ -94,13 +95,13 @@
 .theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
     border-top-left-radius: var(--gh-radius-md);
     border-top-right-radius: var(--gh-radius-md);
-    padding-top: 12px;
+    padding-top: 16px;
 }
 
 .theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
     border-bottom-left-radius: var(--gh-radius-md);
     border-bottom-right-radius: var(--gh-radius-md);
-    padding-bottom: 12px;
+    padding-bottom: 16px;
 }
 
 .theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .cm-formatting-code-block,

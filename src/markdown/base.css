@@ -30,20 +30,29 @@
     margin-top: 0;
 }
 
-/* Links */
+/* Links (GitHub: no underline at rest, underline on hover, no external icon) */
 .theme-light .markdown-rendered a,
 .theme-light .markdown-rendered a.external-link,
 .theme-light .markdown-source-view.mod-cm6 .cm-url,
-.theme-light .markdown-source-view.mod-cm6 .cm-link {
+.theme-light .markdown-source-view.mod-cm6 .cm-link,
+.theme-light .markdown-source-view.mod-cm6 .cm-url .cm-underline,
+.theme-light .markdown-source-view.mod-cm6 .cm-link .cm-underline {
     color: var(--gh-fg-accent);
     text-decoration: none;
     background-color: transparent;
 }
 
+.theme-light .markdown-rendered a.external-link {
+    background-image: none;
+    padding-inline-end: 0;
+}
+
 .theme-light .markdown-rendered a:hover,
 .theme-light .markdown-rendered a.external-link:hover,
 .theme-light .markdown-source-view.mod-cm6 .cm-url:hover,
-.theme-light .markdown-source-view.mod-cm6 .cm-link:hover {
+.theme-light .markdown-source-view.mod-cm6 .cm-link:hover,
+.theme-light .markdown-source-view.mod-cm6 .cm-url:hover .cm-underline,
+.theme-light .markdown-source-view.mod-cm6 .cm-link:hover .cm-underline {
     text-decoration: underline;
     text-underline-offset: 0.2rem;
 }
@@ -70,8 +79,9 @@
     color: inherit;
 }
 
-/* Keyboard keys (<kbd>) */
-.theme-light .markdown-rendered kbd {
+/* Keyboard keys (<kbd>) — Reading View & Live Preview */
+.theme-light .markdown-rendered kbd,
+.theme-light .markdown-source-view.mod-cm6 kbd {
     display: inline-block;
     padding: 3px 5px;
     font-family: var(--gh-font-mono);
