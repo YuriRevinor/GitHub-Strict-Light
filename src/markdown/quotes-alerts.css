@@ -1,0 +1,202 @@
+/* ==========================================================================
+ * Markdown Rendering Layer — Blockquotes, GitHub Alerts & Obsidian Callouts
+ * Exact GitHub GFM Alerts (NOTE, TIP, IMPORTANT, WARNING, CAUTION)
+ * ========================================================================== */
+
+/* Blockquotes — Reading View */
+.theme-light .markdown-rendered blockquote {
+    margin: 0 0 16px 0;
+    padding: 0 1em;
+    color: var(--gh-fg-muted);
+    background-color: transparent;
+    border: none;
+    border-left: 0.25em solid var(--gh-border-default);
+}
+
+.theme-light .markdown-rendered blockquote > :first-child {
+    margin-top: 0;
+}
+
+.theme-light .markdown-rendered blockquote > :last-child {
+    margin-bottom: 0;
+}
+
+/* Blockquotes — Live Preview */
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-quote {
+    color: var(--gh-fg-muted);
+    background-color: transparent;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-quote::before {
+    border-left-width: 0.25em;
+    border-left-color: var(--gh-border-default);
+}
+
+/* ==========================================================================
+ * GitHub Official Alerts (5 types) mapped to Obsidian Callouts
+ * GitHub renders alerts with transparent background, 0.25em left border,
+ * and semantic-colored title + icon.
+ * ========================================================================== */
+
+.theme-light .callout[data-callout="note"],
+.theme-light .callout[data-callout="tip"],
+.theme-light .callout[data-callout="important"],
+.theme-light .callout[data-callout="warning"],
+.theme-light .callout[data-callout="caution"] {
+    padding: 0.5rem 1rem;
+    margin: 0 0 16px 0;
+    color: var(--gh-fg-default);
+    background-color: transparent;
+    border: none;
+    border-left: 0.25em solid var(--gh-border-default);
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.theme-light .callout[data-callout="note"] .callout-title,
+.theme-light .callout[data-callout="tip"] .callout-title,
+.theme-light .callout[data-callout="important"] .callout-title,
+.theme-light .callout[data-callout="warning"] .callout-title,
+.theme-light .callout[data-callout="caution"] .callout-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    margin-bottom: 4px;
+    font-family: var(--gh-font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    background-color: transparent;
+}
+
+.theme-light .callout[data-callout="note"] .callout-icon,
+.theme-light .callout[data-callout="tip"] .callout-icon,
+.theme-light .callout[data-callout="important"] .callout-icon,
+.theme-light .callout[data-callout="warning"] .callout-icon,
+.theme-light .callout[data-callout="caution"] .callout-icon {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.theme-light .callout[data-callout="note"] .callout-icon svg,
+.theme-light .callout[data-callout="tip"] .callout-icon svg,
+.theme-light .callout[data-callout="important"] .callout-icon svg,
+.theme-light .callout[data-callout="warning"] .callout-icon svg,
+.theme-light .callout[data-callout="caution"] .callout-icon svg {
+    width: 16px;
+    height: 16px;
+}
+
+.theme-light .callout[data-callout="note"] .callout-content,
+.theme-light .callout[data-callout="tip"] .callout-content,
+.theme-light .callout[data-callout="important"] .callout-content,
+.theme-light .callout[data-callout="warning"] .callout-content,
+.theme-light .callout[data-callout="caution"] .callout-content {
+    padding: 0;
+    margin-top: 8px;
+    background-color: transparent;
+    color: var(--gh-fg-default);
+}
+
+.theme-light .callout[data-callout="note"] .callout-content > :first-child,
+.theme-light .callout[data-callout="tip"] .callout-content > :first-child,
+.theme-light .callout[data-callout="important"] .callout-content > :first-child,
+.theme-light .callout[data-callout="warning"] .callout-content > :first-child,
+.theme-light .callout[data-callout="caution"] .callout-content > :first-child {
+    margin-top: 0;
+}
+
+.theme-light .callout[data-callout="note"] .callout-content > :last-child,
+.theme-light .callout[data-callout="tip"] .callout-content > :last-child,
+.theme-light .callout[data-callout="important"] .callout-content > :last-child,
+.theme-light .callout[data-callout="warning"] .callout-content > :last-child,
+.theme-light .callout[data-callout="caution"] .callout-content > :last-child {
+    margin-bottom: 0;
+}
+
+/* NOTE — Primer accent blue */
+.theme-light .callout[data-callout="note"] {
+    border-left-color: var(--gh-border-accent);
+}
+
+.theme-light .callout[data-callout="note"] .callout-title,
+.theme-light .callout[data-callout="note"] .callout-icon svg {
+    color: var(--gh-fg-accent);
+    stroke: var(--gh-fg-accent);
+}
+
+/* TIP — Primer success green */
+.theme-light .callout[data-callout="tip"] {
+    border-left-color: var(--gh-border-success);
+}
+
+.theme-light .callout[data-callout="tip"] .callout-title,
+.theme-light .callout[data-callout="tip"] .callout-icon svg {
+    color: var(--gh-fg-success);
+    stroke: var(--gh-fg-success);
+}
+
+/* IMPORTANT — Primer done purple */
+.theme-light .callout[data-callout="important"] {
+    border-left-color: var(--gh-border-done);
+}
+
+.theme-light .callout[data-callout="important"] .callout-title,
+.theme-light .callout[data-callout="important"] .callout-icon svg {
+    color: var(--gh-fg-done);
+    stroke: var(--gh-fg-done);
+}
+
+/* WARNING — Primer attention amber */
+.theme-light .callout[data-callout="warning"] {
+    border-left-color: var(--gh-border-attention);
+}
+
+.theme-light .callout[data-callout="warning"] .callout-title,
+.theme-light .callout[data-callout="warning"] .callout-icon svg {
+    color: var(--gh-fg-attention);
+    stroke: var(--gh-fg-attention);
+}
+
+/* CAUTION — Primer danger red */
+.theme-light .callout[data-callout="caution"] {
+    border-left-color: var(--gh-border-danger);
+}
+
+.theme-light .callout[data-callout="caution"] .callout-title,
+.theme-light .callout[data-callout="caution"] .callout-icon svg {
+    color: var(--gh-fg-danger);
+    stroke: var(--gh-fg-danger);
+}
+
+/* ==========================================================================
+ * Other Obsidian Callouts — Primer-harmonized fallback
+ * ========================================================================== */
+
+.theme-light .callout:not([data-callout="note"]):not([data-callout="tip"]):not([data-callout="important"]):not([data-callout="warning"]):not([data-callout="caution"]) {
+    padding: 0.5rem 1rem;
+    margin: 0 0 16px 0;
+    background-color: var(--gh-bg-muted);
+    border: 1px solid var(--gh-border-muted);
+    border-left: 0.25em solid rgb(var(--callout-color, 9, 105, 218));
+    border-radius: var(--gh-radius-md);
+}
+
+.theme-light .callout:not([data-callout="note"]):not([data-callout="tip"]):not([data-callout="important"]):not([data-callout="warning"]):not([data-callout="caution"]) .callout-title {
+    padding: 0;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.25;
+}
+
+.theme-light .callout:not([data-callout="note"]):not([data-callout="tip"]):not([data-callout="important"]):not([data-callout="warning"]):not([data-callout="caution"]) .callout-content {
+    padding: 0;
+    margin-top: 6px;
+}
+
+.theme-light .callout:not([data-callout="note"]):not([data-callout="tip"]):not([data-callout="important"]):not([data-callout="warning"]):not([data-callout="caution"]) .callout-content > :last-child {
+    margin-bottom: 0;
+}

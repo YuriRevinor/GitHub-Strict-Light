@@ -1,0 +1,213 @@
+/* ==========================================================================
+ * Markdown Rendering Layer — Inline Code, Fenced Code Blocks & Syntax
+ * Strict GitHub Light Default code geometry + Prettylights Light palette
+ * ========================================================================== */
+
+/* Inline code — Reading View */
+.theme-light .markdown-rendered :not(pre) > code {
+    font-family: var(--gh-font-mono);
+    font-size: 85%;
+    padding: 0.2em 0.4em;
+    margin: 0;
+    white-space: break-spaces;
+    background-color: var(--gh-bg-neutral-muted);
+    border-radius: var(--gh-radius-md);
+    color: var(--gh-fg-default);
+}
+
+/* Inline code — Live Preview */
+.theme-light .markdown-source-view.mod-cm6 .cm-inline-code {
+    font-family: var(--gh-font-mono);
+    font-size: 85%;
+    color: var(--gh-fg-default);
+    background-color: var(--gh-bg-neutral-muted);
+    border-radius: var(--gh-radius-md);
+    padding: 0.15em 0.35em;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-formatting-code {
+    color: var(--gh-fg-subtle);
+    background-color: var(--gh-bg-neutral-muted);
+}
+
+/* Fenced code blocks — Reading View */
+.theme-light .markdown-rendered pre {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding: 16px;
+    overflow: auto;
+    font-family: var(--gh-font-mono);
+    font-size: 85%;
+    line-height: var(--gh-code-line-height);
+    color: var(--gh-fg-default);
+    background-color: var(--gh-bg-muted);
+    border-radius: var(--gh-radius-md);
+    border: none;
+    word-wrap: normal;
+}
+
+.theme-light .markdown-rendered pre > code {
+    display: inline;
+    max-width: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    line-height: inherit;
+    word-wrap: normal;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    font-size: 100%;
+    color: inherit;
+}
+
+/* Copy code button — Primer subtle button */
+.theme-light .markdown-rendered pre > button.copy-code-button {
+    top: 8px;
+    right: 8px;
+    padding: 4px 8px;
+    font-family: var(--gh-font-sans);
+    font-size: 12px;
+    color: var(--gh-fg-muted);
+    background-color: var(--gh-bg-default);
+    border: 1px solid var(--gh-border-default);
+    border-radius: var(--gh-radius-md);
+    box-shadow: none;
+}
+
+.theme-light .markdown-rendered pre > button.copy-code-button:hover {
+    color: var(--gh-fg-default);
+    background-color: var(--gh-bg-muted);
+}
+
+/* Fenced code blocks — Live Preview */
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock {
+    font-family: var(--gh-font-mono);
+    font-size: 85%;
+    line-height: var(--gh-code-line-height);
+    background-color: var(--gh-bg-muted);
+    color: var(--gh-fg-default);
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin {
+    border-top-left-radius: var(--gh-radius-md);
+    border-top-right-radius: var(--gh-radius-md);
+    padding-top: 12px;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-end {
+    border-bottom-left-radius: var(--gh-radius-md);
+    border-bottom-right-radius: var(--gh-radius-md);
+    padding-bottom: 12px;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-begin .cm-formatting-code-block,
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-codeblock-end .cm-formatting-code-block {
+    color: var(--gh-fg-subtle);
+}
+
+/* ==========================================================================
+ * GitHub Prettylights Light Default — Prism (Reading View)
+ * ========================================================================== */
+
+.theme-light .markdown-rendered pre code .token.comment,
+.theme-light .markdown-rendered pre code .token.prolog,
+.theme-light .markdown-rendered pre code .token.doctype,
+.theme-light .markdown-rendered pre code .token.cdata {
+    color: var(--gh-syntax-comment);
+}
+
+.theme-light .markdown-rendered pre code .token.keyword,
+.theme-light .markdown-rendered pre code .token.atrule,
+.theme-light .markdown-rendered pre code .token.important {
+    color: var(--gh-syntax-keyword);
+}
+
+.theme-light .markdown-rendered pre code .token.operator,
+.theme-light .markdown-rendered pre code .token.boolean,
+.theme-light .markdown-rendered pre code .token.number,
+.theme-light .markdown-rendered pre code .token.constant,
+.theme-light .markdown-rendered pre code .token.symbol,
+.theme-light .markdown-rendered pre code .token.property,
+.theme-light .markdown-rendered pre code .token.attr-name {
+    color: var(--gh-syntax-constant);
+}
+
+.theme-light .markdown-rendered pre code .token.function,
+.theme-light .markdown-rendered pre code .token.class-name,
+.theme-light .markdown-rendered pre code .token.selector {
+    color: var(--gh-syntax-entity);
+}
+
+.theme-light .markdown-rendered pre code .token.tag {
+    color: var(--gh-syntax-entity-tag);
+}
+
+.theme-light .markdown-rendered pre code .token.string,
+.theme-light .markdown-rendered pre code .token.char,
+.theme-light .markdown-rendered pre code .token.attr-value,
+.theme-light .markdown-rendered pre code .token.regex {
+    color: var(--gh-syntax-string);
+}
+
+.theme-light .markdown-rendered pre code .token.builtin,
+.theme-light .markdown-rendered pre code .token.variable {
+    color: var(--gh-syntax-variable);
+}
+
+.theme-light .markdown-rendered pre code .token.punctuation {
+    color: var(--gh-fg-default);
+}
+
+.theme-light .markdown-rendered pre code .token.inserted {
+    color: var(--gh-syntax-markup-inserted-text);
+    background-color: var(--gh-syntax-markup-inserted-bg);
+}
+
+.theme-light .markdown-rendered pre code .token.deleted {
+    color: var(--gh-syntax-markup-deleted-text);
+    background-color: var(--gh-syntax-markup-deleted-bg);
+}
+
+/* ==========================================================================
+ * GitHub Prettylights Light Default — CodeMirror 6 (Live Preview)
+ * ========================================================================== */
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-comment {
+    color: var(--gh-syntax-comment);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-keyword {
+    color: var(--gh-syntax-keyword);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-operator,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-number,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-atom,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-attribute,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-property {
+    color: var(--gh-syntax-constant);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-def,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-qualifier,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-type {
+    color: var(--gh-syntax-entity);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-tag {
+    color: var(--gh-syntax-entity-tag);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-string,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-string-2 {
+    color: var(--gh-syntax-string);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-builtin,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-variable-2,
+.theme-light .markdown-source-view.mod-cm6 .cm-hmd-codeblock.cm-variable-3 {
+    color: var(--gh-syntax-variable);
+}

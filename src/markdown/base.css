@@ -1,0 +1,126 @@
+/* ==========================================================================
+ * Markdown Rendering Layer — Base Typography, Links & Inline Elements
+ * Scope: Reading View (.markdown-rendered) & Live Preview (.mod-cm6)
+ * ========================================================================== */
+
+/* Document canvas & base typography */
+.theme-light .markdown-preview-view,
+.theme-light .markdown-rendered,
+.theme-light .markdown-source-view.mod-cm6 .cm-scroller {
+    font-family: var(--gh-font-sans);
+    font-size: var(--gh-text-size);
+    line-height: var(--gh-line-height);
+    color: var(--gh-fg-default);
+    word-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+}
+
+.theme-light .markdown-preview-view,
+.theme-light .markdown-source-view.mod-cm6 {
+    background-color: var(--gh-bg-default);
+}
+
+/* Paragraphs */
+.theme-light .markdown-rendered p {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.theme-light .markdown-rendered > .markdown-preview-sizer > div:first-child > :first-child {
+    margin-top: 0;
+}
+
+/* Links */
+.theme-light .markdown-rendered a,
+.theme-light .markdown-rendered a.external-link,
+.theme-light .markdown-source-view.mod-cm6 .cm-url,
+.theme-light .markdown-source-view.mod-cm6 .cm-link {
+    color: var(--gh-fg-accent);
+    text-decoration: none;
+    background-color: transparent;
+}
+
+.theme-light .markdown-rendered a:hover,
+.theme-light .markdown-rendered a.external-link:hover,
+.theme-light .markdown-source-view.mod-cm6 .cm-url:hover,
+.theme-light .markdown-source-view.mod-cm6 .cm-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+}
+
+/* Inline emphasis */
+.theme-light .markdown-rendered strong,
+.theme-light .markdown-rendered b,
+.theme-light .markdown-source-view.mod-cm6 .cm-strong {
+    font-weight: 600;
+    color: inherit;
+}
+
+.theme-light .markdown-rendered em,
+.theme-light .markdown-rendered i,
+.theme-light .markdown-source-view.mod-cm6 .cm-em {
+    font-style: italic;
+    color: inherit;
+}
+
+.theme-light .markdown-rendered del,
+.theme-light .markdown-rendered s,
+.theme-light .markdown-source-view.mod-cm6 .cm-strikethrough {
+    text-decoration: line-through;
+    color: inherit;
+}
+
+/* Keyboard keys (<kbd>) */
+.theme-light .markdown-rendered kbd {
+    display: inline-block;
+    padding: 3px 5px;
+    font-family: var(--gh-font-mono);
+    font-size: 11px;
+    line-height: 10px;
+    color: var(--gh-fg-default);
+    vertical-align: middle;
+    background-color: var(--gh-bg-muted);
+    border: solid 1px var(--gh-border-muted);
+    border-bottom-color: var(--gh-border-default);
+    border-radius: var(--gh-radius-md);
+    box-shadow: inset 0 -1px 0 var(--gh-border-default);
+}
+
+/* Disclosure (<details> / <summary>) */
+.theme-light .markdown-rendered details {
+    display: block;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.theme-light .markdown-rendered details summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--gh-fg-default);
+}
+
+.theme-light .markdown-rendered details > :not(summary) {
+    margin-top: 8px;
+}
+
+/* Subscript, superscript, abbreviations */
+.theme-light .markdown-rendered sub,
+.theme-light .markdown-rendered sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+
+.theme-light .markdown-rendered sub {
+    bottom: -0.25em;
+}
+
+.theme-light .markdown-rendered sup {
+    top: -0.5em;
+}
+
+.theme-light .markdown-rendered abbr[title] {
+    border-bottom: none;
+    text-decoration: underline dotted;
+}

@@ -1,0 +1,413 @@
+/* ==========================================================================
+ * UI Shell Layer — Light Default Tokens & Application Variables
+ * Derived from krios2146/obsidian-theme-github (MIT License)
+ * Scope: Obsidian application chrome only (no dark mode, no Markdown rules)
+ * ========================================================================== */
+
+body {
+    /* Animations */
+    --anim-duration-none: 0;
+    --anim-duration-superfast: 70ms;
+    --anim-duration-fast: 140ms;
+    --anim-duration-moderate: 300ms;
+    --anim-duration-slow: 560ms;
+    --anim-motion-smooth: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+    --anim-motion-delay: cubic-bezier(0.65, 0.05, 0.36, 1);
+    --anim-motion-jumpy: cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    --anim-motion-swing: cubic-bezier(0, 0.55, 0.45, 1);
+
+    /* Borders & Buttons */
+    --border-width: 1px;
+    --button-radius: var(--input-radius);
+
+    /* Canvas */
+    --canvas-background: var(--background-primary);
+    --canvas-card-label-color: var(--text-faint);
+    --canvas-color-1: rgb(var(--color-red-rgb));
+    --canvas-color-2: rgb(var(--color-orange-rgb));
+    --canvas-color-3: rgb(var(--color-yellow-rgb));
+    --canvas-color-4: rgb(var(--color-green-rgb));
+    --canvas-color-5: rgb(var(--color-cyan-rgb));
+    --canvas-color-6: rgb(var(--color-purple-rgb));
+    --canvas-dot-pattern: var(--color-base-30);
+
+    /* Collapse icons */
+    --collapse-icon-color: var(--text-faint);
+    --collapse-icon-color-collapsed: var(--text-accent);
+
+    /* Cursor */
+    --cursor: default;
+    --cursor-link: pointer;
+
+    /* Dialogs */
+    --dialog-width: 560px;
+    --dialog-max-width: 80vw;
+    --dialog-max-height: 85vh;
+
+    /* Dividers between panes */
+    --divider-color: var(--background-modifier-border);
+    --divider-color-hover: var(--interactive-accent);
+    --divider-width: 1px;
+    --divider-width-hover: 3px;
+    --divider-vertical-height: calc(100% - var(--header-height));
+
+    /* Dragging */
+    --drag-ghost-background: rgba(0, 0, 0, 0.85);
+    --drag-ghost-text-color: #ffffff;
+
+    /* File header layout */
+    --file-folding-offset: 24px;
+    --file-margins: var(--size-4-8);
+    --file-header-font-size: var(--font-ui-small);
+    --file-header-font-weight: 400;
+    --file-header-border: var(--border-width) solid transparent;
+    --file-header-justify: center;
+
+    /* UI font sizes */
+    --font-ui-smaller: 12px;
+    --font-ui-small: 13px;
+    --font-ui-medium: 15px;
+    --font-ui-large: 20px;
+
+    /* Graphs */
+    --graph-controls-width: 240px;
+    --graph-text: var(--text-normal);
+    --graph-line: var(--color-base-35, var(--background-modifier-border-focus));
+    --graph-node: var(--text-muted);
+    --graph-node-unresolved: var(--text-faint);
+    --graph-node-focused: var(--text-accent);
+    --graph-node-tag: var(--color-green);
+    --graph-node-attachment: var(--color-yellow);
+
+    /* View header */
+    --header-height: 40px;
+
+    /* Icons */
+    --icon-size: var(--icon-m);
+    --icon-stroke: var(--icon-m-stroke-width);
+    --icon-xs: 14px;
+    --icon-s: 16px;
+    --icon-m: 18px;
+    --icon-l: 18px;
+    --icon-xl: 32px;
+    --icon-xs-stroke-width: 2px;
+    --icon-s-stroke-width: 2px;
+    --icon-m-stroke-width: 1.75px;
+    --icon-l-stroke-width: 1.75px;
+    --icon-xl-stroke-width: 1.25px;
+    --icon-color: var(--text-muted);
+    --icon-color-hover: var(--text-muted);
+    --icon-color-active: var(--text-accent);
+    --icon-color-focused: var(--text-normal);
+    --icon-opacity: 0.85;
+    --icon-opacity-hover: 1;
+    --icon-opacity-active: 1;
+    --clickable-icon-radius: var(--radius-s);
+
+    /* Inputs */
+    --input-height: 30px;
+    --input-radius: 5px;
+    --input-font-weight: var(--font-normal);
+    --input-border-width: 1px;
+
+    /* Z-index */
+    --layer-cover: 5;
+    --layer-sidedock: 10;
+    --layer-status-bar: 15;
+    --layer-popover: 30;
+    --layer-slides: 45;
+    --layer-modal: 50;
+    --layer-notice: 60;
+    --layer-menu: 65;
+    --layer-tooltip: 70;
+    --layer-dragged-item: 80;
+
+    /* File navigator */
+    --nav-item-size: var(--font-ui-small);
+    --nav-item-color: var(--text-muted);
+    --nav-item-color-hover: var(--text-normal);
+    --nav-item-color-active: var(--text-normal);
+    --nav-item-color-selected: var(--text-normal);
+    --nav-item-color-highlighted: var(--text-accent-hover);
+    --nav-item-background-hover: var(--background-modifier-hover);
+    --nav-item-background-active: var(--background-modifier-hover);
+    --nav-item-background-selected: hsla(var(--color-accent-hsl), 0.2);
+    --nav-item-padding: var(--size-4-1) var(--size-4-2) var(--size-4-1) var(--size-4-6);
+    --nav-item-parent-padding: var(--nav-item-padding);
+    --nav-item-children-padding-left: var(--size-2-2);
+    --nav-item-children-margin-left: var(--size-4-3);
+    --nav-item-weight: inherit;
+    --nav-item-weight-hover: inherit;
+    --nav-item-weight-active: inherit;
+    --nav-item-white-space: nowrap;
+    --nav-indentation-guide-width: var(--indentation-guide-width);
+    --nav-indentation-guide-color: var(--indentation-guide-color);
+    --nav-collapse-icon-color: var(--collapse-icon-color);
+    --nav-collapse-icon-color-collapsed: var(--text-faint);
+
+    /* Modals */
+    --modal-background: var(--background-primary);
+    --modal-width: 90vw;
+    --modal-height: 85vh;
+    --modal-max-width: 1100px;
+    --modal-max-height: 1000px;
+    --modal-max-width-narrow: 800px;
+    --modal-border-width: var(--border-width);
+    --modal-border-color: var(--color-base-30, var(--background-modifier-border-focus));
+    --modal-radius: var(--radius-l);
+    --modal-community-sidebar-width: 280px;
+
+    /* PDF view */
+    --pdf-background: var(--background-primary);
+    --pdf-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.1);
+    --pdf-spread-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
+    --pdf-sidebar-background: var(--background-primary);
+    --pdf-thumbnail-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15), 0 2px 8px rgba(0, 0, 0, 0.2);
+
+    /* Popovers */
+    --popover-width: 450px;
+    --popover-height: 400px;
+    --popover-max-height: 70vh;
+    --popover-pdf-width: 600px;
+    --popover-pdf-height: 800px;
+    --popover-font-size: var(--font-text-size);
+
+    /* Prompts */
+    --prompt-width: 700px;
+    --prompt-max-width: 80vw;
+    --prompt-max-height: 70vh;
+    --prompt-border-width: var(--border-width);
+    --prompt-border-color: var(--color-base-40, var(--background-modifier-border-focus));
+
+    /* Radiuses */
+    --radius-s: 4px;
+    --radius-m: 8px;
+    --radius-l: 12px;
+    --radius-xl: 16px;
+
+    /* Ribbon */
+    --ribbon-background: var(--background-secondary);
+    --ribbon-background-collapsed: var(--background-primary);
+    --ribbon-width: 44px;
+    --ribbon-padding: var(--size-4-2) var(--size-4-1) var(--size-4-3);
+
+    /* Scrollbars */
+    --scrollbar-active-thumb-bg: rgba(var(--mono-rgb-100), 0.2);
+    --scrollbar-bg: rgba(var(--mono-rgb-100), 0.05);
+    --scrollbar-thumb-bg: rgba(var(--mono-rgb-100), 0.1);
+
+    /* Search */
+    --search-clear-button-color: var(--text-muted);
+    --search-clear-button-size: 13px;
+    --search-icon-color: var(--text-muted);
+    --search-icon-size: 18px;
+    --search-result-background: var(--background-primary);
+
+    /* Layout sizing */
+    --size-2-1: 2px;
+    --size-2-2: 4px;
+    --size-2-3: 6px;
+    --size-4-1: 4px;
+    --size-4-2: 8px;
+    --size-4-3: 12px;
+    --size-4-4: 16px;
+    --size-4-5: 20px;
+    --size-4-6: 24px;
+    --size-4-8: 32px;
+    --size-4-9: 36px;
+    --size-4-12: 48px;
+    --size-4-16: 64px;
+    --size-4-18: 72px;
+
+    /* Sidebar */
+    --sidebar-markdown-font-size: calc(var(--font-text-size) * 0.9);
+    --sidebar-tab-text-display: none;
+
+    /* Sliders */
+    --slider-thumb-border-width: 1px;
+    --slider-thumb-border-color: var(--background-modifier-border-hover);
+    --slider-thumb-height: 18px;
+    --slider-thumb-width: 18px;
+    --slider-thumb-y: -6px;
+    --slider-thumb-radius: 50%;
+    --slider-s-thumb-size: 15px;
+    --slider-s-thumb-position: -5px;
+    --slider-track-background: var(--background-modifier-border);
+    --slider-track-height: 3px;
+
+    /* Status bar */
+    --status-bar-background: var(--background-secondary);
+    --status-bar-border-color: var(--divider-color);
+    --status-bar-border-width: 1px 0 0 1px;
+    --status-bar-font-size: var(--font-ui-smaller);
+    --status-bar-text-color: var(--text-muted);
+    --status-bar-position: fixed;
+    --status-bar-radius: var(--radius-m) 0 0 0;
+    --status-bar-scroll-padding: calc(var(--status-bar-font-size) + 18px);
+
+    /* Swatch */
+    --swatch-radius: 14px;
+    --swatch-height: 24px;
+    --swatch-width: 24px;
+    --swatch-shadow: inset 0 0 0 1px rgba(var(--mono-rgb-100), 0.15);
+
+    /* Tabs */
+    --tab-background-active: var(--background-primary);
+    --tab-text-color: var(--text-faint);
+    --tab-text-color-active: var(--text-muted);
+    --tab-text-color-focused: var(--text-muted);
+    --tab-text-color-focused-active: var(--text-muted);
+    --tab-text-color-focused-highlighted: var(--text-accent);
+    --tab-text-color-focused-active-current: var(--text-normal);
+    --tab-font-size: var(--font-ui-small);
+    --tab-font-weight: inherit;
+    --tab-container-background: var(--background-secondary);
+    --tab-divider-color: var(--background-modifier-border-hover);
+    --tab-outline-color: var(--divider-color);
+    --tab-outline-width: 1px;
+    --tab-curve: 6px;
+    --tab-radius: var(--radius-s);
+    --tab-radius-active: 6px 6px 0 0;
+    --tab-width: 200px;
+    --tab-max-width: 320px;
+
+    /* Stacked tabs */
+    --tab-stacked-pane-width: 700px;
+    --tab-stacked-header-width: var(--header-height);
+    --tab-stacked-font-size: var(--font-ui-small);
+    --tab-stacked-font-weight: 400;
+    --tab-stacked-text-align: left;
+    --tab-stacked-text-transform: rotate(0deg);
+    --tab-stacked-text-writing-mode: vertical-lr;
+    --tab-stacked-shadow: -8px 0 8px 0 rgba(0, 0, 0, 0.05);
+
+    /* Window frame */
+    --titlebar-background: var(--background-secondary);
+    --titlebar-background-focused: var(--background-secondary-alt);
+    --titlebar-border-width: 0px;
+    --titlebar-border-color: var(--background-modifier-border);
+    --titlebar-text-color: var(--text-muted);
+    --titlebar-text-color-focused: var(--text-normal);
+    --titlebar-text-weight: var(--font-bold);
+
+    /* Toggles */
+    --toggle-border-width: 2px;
+    --toggle-width: 40px;
+    --toggle-radius: 18px;
+    --toggle-thumb-color: #ffffff;
+    --toggle-thumb-radius: 18px;
+    --toggle-thumb-height: 18px;
+    --toggle-thumb-width: 18px;
+    --toggle-s-border-width: 2px;
+    --toggle-s-width: 34px;
+    --toggle-s-thumb-height: 15px;
+    --toggle-s-thumb-width: 15px;
+
+    /* Vault name */
+    --vault-name-font-size: var(--font-ui-small);
+    --vault-name-font-weight: var(--font-medium);
+    --vault-name-color: var(--text-normal);
+
+    /* Workspace */
+    --workspace-background-translucent: rgba(var(--mono-rgb-0), 0.6);
+
+    /* Color mappings */
+    --accent-h: var(--accent-h-theme);
+    --accent-s: var(--accent-s-theme);
+    --accent-l: var(--accent-l-theme);
+
+    /* Backgrounds */
+    --background-primary: var(--color-base-00);
+    --background-primary-alt: var(--color-base-10);
+    --background-secondary: var(--color-base-20);
+    --background-modifier-hover: rgba(var(--rgb-hover), var(--background-modifier-hover-alpha));
+    --background-modifier-active-hover: hsla(var(--interactive-accent-hsl), 0.15);
+    --background-modifier-border: var(--color-base-30);
+    --background-modifier-border-hover: var(--color-base-30);
+    --background-modifier-border-focus: var(--color-accent);
+    --background-modifier-error-rgb: var(--color-red-rgb);
+    --background-modifier-error: var(--color-red);
+    --background-modifier-error-hover: var(--color-red);
+    --background-modifier-success-rgb: var(--color-green-rgb);
+    --background-modifier-success: var(--color-green);
+    --background-modifier-message: rgba(0, 0, 0, 0.9);
+
+    /* Inputs */
+    --background-modifier-form-field: var(--color-base-25);
+
+    /* Text & Interactive */
+    --text-normal: var(--color-base-100);
+    --text-muted: var(--color-base-70);
+    --text-faint: var(--color-base-50);
+    --text-on-accent: #ffffff;
+    --text-on-accent-inverted: #000000;
+    --text-error: var(--color-red);
+    --text-success: var(--color-green);
+    --text-selection: hsla(var(--color-accent-hsl), 0.2);
+    --text-accent: var(--color-accent);
+    --text-accent-hover: var(--color-accent-2);
+    --interactive-normal: var(--color-base-00);
+    --interactive-hover: var(--color-base-10);
+    --interactive-accent-hsl: var(--color-accent-hsl);
+    --interactive-accent: var(--color-accent-1);
+    --interactive-accent-hover: var(--color-accent-2);
+}
+
+.theme-light {
+    color-scheme: light;
+    --highlight-mix-blend-mode: darken;
+    --mono-rgb-0: 255, 255, 255;
+    --mono-rgb-100: 0, 0, 0;
+    --rgb-hover: 208, 215, 222;
+    --color-red-rgb: 228, 55, 75;
+    --color-red: #cf222e;
+    --color-green-rgb: 12, 181, 79;
+    --color-green: #0cb54f;
+    --color-orange: #d96c00;
+    --color-yellow: #bd8e37;
+    --color-cyan: #2db7b5;
+    --color-blue: #086ddd;
+    --color-purple: #876be0;
+    --color-pink: #c32b74;
+
+    --color-base-00: #ffffff;
+    --color-base-05: #fcfcfc;
+    --color-base-10: #f6f8fa;
+    --color-base-20: #f6f8fa;
+    --color-base-25: #f6f8fa;
+    --color-base-30: #d0d7de;
+    --color-base-35: #d4d4d4;
+    --color-base-40: #bdbdbd;
+    --color-base-50: #6e7781;
+    --color-base-60: #707070;
+    --color-base-70: #57606a;
+    --color-base-100: #24292f;
+
+    --accent-h-theme: 212;
+    --accent-s-theme: 92%;
+    --accent-l-theme: 45%;
+    --color-accent-hsl: var(--accent-h), var(--accent-s), var(--accent-l);
+    --color-accent: hsl(var(--accent-h), var(--accent-s), var(--accent-l));
+    --color-accent-1: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 2.5%));
+    --color-accent-2: hsl(var(--accent-h), var(--accent-s), calc(var(--accent-l) + 5%));
+
+    --background-secondary-alt: var(--color-base-05);
+    --background-modifier-box-shadow: rgba(0, 0, 0, 0.1);
+    --background-modifier-cover: rgba(220, 220, 220, 0.4);
+    --input-shadow: inset 0 0 0 1px #1b1f2426;
+    --input-shadow-hover: inset 0 0 0 1px #1b1f2426;
+    --shadow-s: none;
+    --shadow-l: none;
+
+    --background-modifier-hover-alpha: 0.32;
+    --color-btn-primary-bg: #2da44f;
+    --color-btn-primary-hover-bg: #2c964a;
+
+    /* Kanban UI colors */
+    --kanban-background: var(--background-primary);
+    --kanban-lane-background: var(--background-primary-alt);
+    --kanban-item-background: var(--background-primary);
+    --kanban-lane-border: #d8dee4;
+    --kanban-lane-count: #aeb8c133;
+    --kanban-options-btn: var(--background-primary-alt);
+}

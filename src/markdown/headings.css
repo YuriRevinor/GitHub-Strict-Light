@@ -1,0 +1,127 @@
+/* ==========================================================================
+ * Markdown Rendering Layer — Headings (H1 - H6)
+ * Strict GitHub .markdown-body heading scale, weight, line-height & dividers
+ * ========================================================================== */
+
+/* Shared heading typography */
+.theme-light .markdown-rendered h1,
+.theme-light .markdown-rendered h2,
+.theme-light .markdown-rendered h3,
+.theme-light .markdown-rendered h4,
+.theme-light .markdown-rendered h5,
+.theme-light .markdown-rendered h6 {
+    margin-top: 24px;
+    margin-bottom: 16px;
+    font-family: var(--gh-font-sans);
+    font-weight: 600;
+    line-height: var(--gh-heading-line-height);
+    color: var(--gh-fg-default);
+    letter-spacing: normal;
+}
+
+/* Reading View heading scale */
+.theme-light .markdown-rendered h1 {
+    font-size: 2em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--gh-border-muted);
+}
+
+.theme-light .markdown-rendered h2 {
+    font-size: 1.5em;
+    padding-bottom: 0.3em;
+    border-bottom: 1px solid var(--gh-border-muted);
+}
+
+.theme-light .markdown-rendered h3 {
+    font-size: 1.25em;
+}
+
+.theme-light .markdown-rendered h4 {
+    font-size: 1em;
+}
+
+.theme-light .markdown-rendered h5 {
+    font-size: 0.875em;
+}
+
+.theme-light .markdown-rendered h6 {
+    font-size: 0.85em;
+    color: var(--gh-fg-muted);
+}
+
+/* Inline code inside headings inherits heading scale naturally */
+.theme-light .markdown-rendered h1 code,
+.theme-light .markdown-rendered h2 code,
+.theme-light .markdown-rendered h3 code,
+.theme-light .markdown-rendered h4 code,
+.theme-light .markdown-rendered h5 code,
+.theme-light .markdown-rendered h6 code {
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+/* Live Preview (CodeMirror 6) heading parity */
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header {
+    font-family: var(--gh-font-sans);
+    font-weight: 600;
+    line-height: var(--gh-heading-line-height);
+    color: var(--gh-fg-default);
+    padding-top: 12px;
+    padding-bottom: 4px;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-1,
+.theme-light .markdown-source-view.mod-cm6 .cm-header-1 {
+    font-size: 2em;
+    font-weight: 600;
+    line-height: var(--gh-heading-line-height);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-1 {
+    padding-bottom: 0.3em;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--gh-border-muted);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-2,
+.theme-light .markdown-source-view.mod-cm6 .cm-header-2 {
+    font-size: 1.5em;
+    font-weight: 600;
+    line-height: var(--gh-heading-line-height);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-2 {
+    padding-bottom: 0.3em;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--gh-border-muted);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-3,
+.theme-light .markdown-source-view.mod-cm6 .cm-header-3 {
+    font-size: 1.25em;
+    font-weight: 600;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-4,
+.theme-light .markdown-source-view.mod-cm6 .cm-header-4 {
+    font-size: 1em;
+    font-weight: 600;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-5,
+.theme-light .markdown-source-view.mod-cm6 .cm-header-5 {
+    font-size: 0.875em;
+    font-weight: 600;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-header-6,
+.theme-light .markdown-source-view.mod-cm6 .cm-header-6 {
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--gh-fg-muted);
+}
+
+.theme-light .markdown-source-view.mod-cm6 .cm-formatting-header {
+    color: var(--gh-fg-subtle);
+    font-weight: 400;
+}

@@ -1,0 +1,16 @@
+/*
+ * GitHub Strict Light — Obsidian Theme
+ *
+ * Architecture:
+ * 1. Application UI Shell (`src/ui/`):
+ *    Derived from krios2146/obsidian-theme-github (MIT License,
+ *    Copyright (c) 2023 Vladimir Kidyaev), stripped to Light Default UI only
+ *    with all upstream Markdown rules removed.
+ * 2. Markdown Rendering Layer (`src/markdown/`):
+ *    Independently authored from scratch to strictly match GitHub Primer
+ *    Light Default (.markdown-body) specifications across Reading View and
+ *    Live Preview.
+ *
+ * Do not edit the generated root `theme.css` directly; edit files under `src/`
+ * and run `pwsh -File scripts/build.ps1`.
+ */

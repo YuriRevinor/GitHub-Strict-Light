@@ -1,0 +1,179 @@
+/* ==========================================================================
+ * Markdown Rendering Layer — Lists, Task Lists, Tables, HR, Images & Footnotes
+ * Strict GitHub .markdown-body geometry & Light Default colors
+ * ========================================================================== */
+
+/* Ordered & Unordered Lists */
+.theme-light .markdown-rendered ul,
+.theme-light .markdown-rendered ol {
+    margin-top: 0;
+    margin-bottom: 16px;
+    padding-left: 2em;
+}
+
+.theme-light .markdown-rendered ul ul,
+.theme-light .markdown-rendered ul ol,
+.theme-light .markdown-rendered ol ol,
+.theme-light .markdown-rendered ol ul {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.theme-light .markdown-rendered li > p {
+    margin-top: 16px;
+}
+
+.theme-light .markdown-rendered li + li {
+    margin-top: 0.25em;
+}
+
+/* GitHub nested ordered list numbering: decimal -> lower-roman -> lower-alpha */
+.theme-light .markdown-rendered ol {
+    list-style-type: decimal;
+}
+
+.theme-light .markdown-rendered ol ol,
+.theme-light .markdown-rendered ul ol {
+    list-style-type: lower-roman;
+}
+
+.theme-light .markdown-rendered ul ul ol,
+.theme-light .markdown-rendered ul ol ol,
+.theme-light .markdown-rendered ol ul ol,
+.theme-light .markdown-rendered ol ol ol {
+    list-style-type: lower-alpha;
+}
+
+/* Task lists (GitHub does NOT strike through completed task items) */
+.theme-light .markdown-rendered ul.contains-task-list {
+    padding-left: 2em;
+}
+
+.theme-light .markdown-rendered li.task-list-item {
+    list-style-type: none;
+}
+
+.theme-light .markdown-rendered li.task-list-item.is-checked,
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="x"],
+.theme-light .markdown-source-view.mod-cm6 .HyperMD-task-line[data-task="X"] {
+    color: var(--gh-fg-default);
+    text-decoration: none;
+}
+
+.theme-light input.task-list-item-checkbox {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--gh-border-default);
+    background-color: var(--gh-bg-default);
+    vertical-align: middle;
+    margin-inline-end: 0.45em;
+    transition: background-color 80ms ease, border-color 80ms ease;
+}
+
+.theme-light input.task-list-item-checkbox:checked {
+    background-color: var(--gh-fg-accent);
+    border-color: var(--gh-fg-accent);
+}
+
+/* GFM Tables — Reading View */
+.theme-light .markdown-rendered table {
+    border-spacing: 0;
+    border-collapse: collapse;
+    display: block;
+    width: max-content;
+    max-width: 100%;
+    overflow: auto;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+.theme-light .markdown-rendered table th,
+.theme-light .markdown-rendered table td,
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table th,
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table td {
+    padding: 6px 13px;
+    border: 1px solid var(--gh-border-default);
+    line-height: var(--gh-line-height);
+}
+
+.theme-light .markdown-rendered table th,
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table th {
+    font-weight: 600;
+    background-color: var(--gh-bg-default);
+    color: var(--gh-fg-default);
+}
+
+.theme-light .markdown-rendered table tr,
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table tr {
+    background-color: var(--gh-bg-default);
+    border-top: 1px solid var(--gh-border-muted);
+}
+
+.theme-light .markdown-rendered table tbody tr:nth-child(2n),
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table tbody tr:nth-child(2n) {
+    background-color: var(--gh-bg-muted);
+}
+
+/* Keep Live Preview table widget interactive layout intact */
+.theme-light .markdown-source-view.mod-cm6 .cm-table-widget table {
+    border-spacing: 0;
+    border-collapse: collapse;
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* Horizontal rules */
+.theme-light .markdown-rendered hr {
+    height: 0.25em;
+    padding: 0;
+    margin: 24px 0;
+    background-color: var(--gh-border-default);
+    border: 0;
+}
+
+.theme-light .markdown-source-view.mod-cm6 .hr hr {
+    height: 0.25em;
+    background-color: var(--gh-border-default);
+    border: 0;
+}
+
+/* Images */
+.theme-light .markdown-rendered img {
+    max-width: 100%;
+    box-sizing: content-box;
+    background-color: var(--gh-bg-default);
+}
+
+/* Footnotes */
+.theme-light .markdown-rendered .footnotes {
+    font-size: 12px;
+    color: var(--gh-fg-muted);
+    border-top: 1px solid var(--gh-border-default);
+    margin-top: 24px;
+    padding-top: 16px;
+}
+
+.theme-light .markdown-rendered .footnotes hr {
+    display: none;
+}
+
+.theme-light .markdown-rendered .footnotes ol {
+    padding-left: 16px;
+    margin-bottom: 0;
+}
+
+.theme-light .markdown-rendered .footnotes li {
+    position: relative;
+}
+
+.theme-light .markdown-rendered .footnote-link,
+.theme-light .markdown-rendered .footnote-backref {
+    color: var(--gh-fg-accent);
+    text-decoration: none;
+}
+
+.theme-light .markdown-rendered .footnote-link:hover,
+.theme-light .markdown-rendered .footnote-backref:hover {
+    text-decoration: underline;
+}

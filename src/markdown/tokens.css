@@ -1,0 +1,136 @@
+/* ==========================================================================
+ * Markdown Rendering Layer — GitHub Primer Light Default Tokens
+ * Independently authored to match GitHub.com Light Default (.markdown-body)
+ * ========================================================================== */
+
+.theme-light {
+    /* Typography stacks */
+    --gh-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    --gh-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    /* Base typography metrics */
+    --gh-text-size: 16px;
+    --gh-line-height: 1.5;
+    --gh-heading-line-height: 1.25;
+    --gh-code-line-height: 1.45;
+    --gh-content-max-width: 980px;
+    --gh-radius-md: 6px;
+
+    /* Primer Light Default foreground colors */
+    --gh-fg-default: #1f2328;
+    --gh-fg-muted: #59636e;
+    --gh-fg-subtle: #6e7781;
+    --gh-fg-accent: #0969da;
+    --gh-fg-success: #1a7f37;
+    --gh-fg-attention: #9a6700;
+    --gh-fg-severe: #bc4c00;
+    --gh-fg-danger: #d1242f;
+    --gh-fg-done: #8250df;
+
+    /* Primer Light Default background colors */
+    --gh-bg-default: #ffffff;
+    --gh-bg-muted: #f6f8fa;
+    --gh-bg-neutral-muted: rgba(129, 139, 152, 0.12);
+    --gh-bg-accent-muted: #ddf4ff;
+    --gh-bg-attention-muted: #fff8c5;
+    --gh-bg-danger-muted: #ffebe9;
+
+    /* Primer Light Default border colors */
+    --gh-border-default: #d1d9e0;
+    --gh-border-muted: rgba(209, 217, 224, 0.7);
+    --gh-border-accent: #0969da;
+    --gh-border-success: #1a7f37;
+    --gh-border-attention: #9a6700;
+    --gh-border-danger: #d1242f;
+    --gh-border-done: #8250df;
+
+    /* GitHub Prettylights Light Default syntax palette */
+    --gh-syntax-comment: #59636e;
+    --gh-syntax-constant: #0550ae;
+    --gh-syntax-entity: #6639ba;
+    --gh-syntax-entity-tag: #0550ae;
+    --gh-syntax-keyword: #cf222e;
+    --gh-syntax-string: #0a3069;
+    --gh-syntax-variable: #953800;
+    --gh-syntax-markup-heading: #0550ae;
+    --gh-syntax-markup-inserted-text: #116329;
+    --gh-syntax-markup-inserted-bg: #dafbe1;
+    --gh-syntax-markup-deleted-text: #82071e;
+    --gh-syntax-markup-deleted-bg: #ffebe9;
+    --gh-syntax-invalid-text: #f6f8fa;
+    --gh-syntax-invalid-bg: #82071e;
+
+    /* Bind Obsidian Markdown-level CSS variables to GitHub Light Default */
+    --font-text-theme: var(--gh-font-sans);
+    --font-monospace-theme: var(--gh-font-mono);
+    --font-text-size: var(--gh-text-size);
+    --line-height-normal: var(--gh-line-height);
+    --file-line-width: var(--gh-content-max-width);
+    --p-spacing: 16px;
+    --heading-spacing: 24px;
+    --list-spacing: 0.25em;
+    --list-indent: 2em;
+    --indentation-guide-width: 1px;
+    --indentation-guide-color: var(--gh-border-muted);
+    --indentation-guide-color-active: var(--gh-border-default);
+
+    --bold-weight: 600;
+    --bold-color: inherit;
+    --italic-color: inherit;
+
+    --link-color: var(--gh-fg-accent);
+    --link-color-hover: var(--gh-fg-accent);
+    --link-decoration: none;
+    --link-decoration-hover: underline;
+    --link-external-color: var(--gh-fg-accent);
+    --link-external-color-hover: var(--gh-fg-accent);
+    --link-external-decoration: none;
+    --link-external-decoration-hover: underline;
+    --link-unresolved-color: var(--gh-fg-accent);
+    --link-unresolved-opacity: 0.65;
+    --link-unresolved-decoration-style: dashed;
+
+    --code-normal: var(--gh-fg-default);
+    --code-background: var(--gh-bg-muted);
+    --code-size: 85%;
+    --code-radius: var(--gh-radius-md);
+
+    --blockquote-border-thickness: 0.25em;
+    --blockquote-border-color: var(--gh-border-default);
+    --blockquote-color: var(--gh-fg-muted);
+    --blockquote-background-color: transparent;
+
+    --hr-color: var(--gh-border-default);
+    --hr-thickness: 0.25em;
+
+    --table-background: var(--gh-bg-default);
+    --table-border-width: 1px;
+    --table-border-color: var(--gh-border-default);
+    --table-header-background: var(--gh-bg-default);
+    --table-header-weight: 600;
+    --table-row-alt-background: var(--gh-bg-muted);
+    --table-line-height: var(--gh-line-height);
+
+    --checkbox-size: 14px;
+    --checkbox-radius: 3px;
+    --checkbox-border-color: var(--gh-border-default);
+    --checkbox-border-color-hover: var(--gh-fg-accent);
+    --checkbox-color: var(--gh-fg-accent);
+    --checkbox-color-hover: var(--gh-fg-accent);
+    --checkbox-marker-color: var(--gh-bg-default);
+    --checklist-done-color: var(--gh-fg-default);
+    --checklist-done-decoration: none;
+
+    --tag-color: var(--gh-fg-accent);
+    --tag-color-hover: var(--gh-bg-default);
+    --tag-background: var(--gh-bg-accent-muted);
+    --tag-background-hover: var(--gh-fg-accent);
+    --tag-radius: 2em;
+    --tag-size: 12px;
+    --tag-weight: 500;
+    --tag-padding-x: 0.65em;
+    --tag-padding-y: 0.15em;
+
+    --text-highlight-bg: var(--gh-bg-attention-muted);
+    --text-highlight-bg-active: #fae17d;
+}
