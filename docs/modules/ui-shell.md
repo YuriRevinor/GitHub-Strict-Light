@@ -23,7 +23,3 @@
 
 - 仅适配浅色模式；切换到 Obsidian 深色模式时不提供暗色外壳配色。
 - `src/ui/` 禁止包含 `.markdown-rendered`、`.HyperMD-` 或 `.callout` 选择器，由 `scripts/validate.ps1` 自动校验。
-
-## 任务索引
-
-- [任务 001：构建 Obsidian GitHub Strict Light 主题](../tasks/001-20261222-obsidian-github-theme.md)：从上游剥离浅色应用外壳并建立独立模块边界。

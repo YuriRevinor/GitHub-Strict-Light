@@ -32,7 +32,7 @@
 
 - [项目地图与模块导航](INDEX.md)
 - [GFM 与 Obsidian 语法渲染对照样板](docs/examples/gfm-showcase.md)
-- [待办事项](docs/TODO.md)
+- [路线图](docs/roadmap.md)
 
 ## 许可与致谢
 

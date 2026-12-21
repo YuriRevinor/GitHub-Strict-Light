@@ -1,3 +1,6 @@
+# 本地待办与任务记录
+/.tasks/
+
 .tool/
 .DS_Store
 Thumbs.db

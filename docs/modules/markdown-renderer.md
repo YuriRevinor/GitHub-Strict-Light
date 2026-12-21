@@ -24,8 +24,4 @@ Markdown 渲染层完全独立编写，严格对齐 GitHub 官方 Primer Light D
 
 - 所有规则均限定在 `.theme-light` 作用域下，不覆盖暗色模式。
 - Live Preview 中的表格编辑组件（`.cm-table-widget`）保留 Obsidian 原生 `display: table` 交互结构，不强制改为 `display: block`。
-
-## 任务索引
-
-- [任务 001：构建 Obsidian GitHub Strict Light 主题](../tasks/001-20261222-obsidian-github-theme.md)：从零编写全部 7 个 GitHub Light Default Markdown 模块。
-- [任务 002：修复实时预览表格换行、间距及全模式数字序号颜色](../tasks/002-20261222-live-preview-tables-and-list-markers.md)：修复 Live Preview 表格双重内边距与自动换行，并将全模式列表序号统一为 GitHub 正文主色。
+- Live Preview 表格由 `.table-cell-wrapper` 承载内边距并启用长文本自动换行，避免与 `th`/`td` 叠加产生双重内边距；全模式列表序号统一采用 `--gh-fg-default`。
