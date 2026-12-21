@@ -1,0 +1,61 @@
+name: Release Obsidian Theme
+
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify tag matches manifest.json version
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $manifest = Get-Content -LiteralPath manifest.json -Raw -Encoding UTF8 | ConvertFrom-Json
+          if ($manifest.version -ne $tag) {
+            throw "Tag '$tag' does not match manifest.json version '$($manifest.version)'. Obsidian requires tag name to match version without a 'v' prefix."
+          }
+          Write-Output "Verified version match: $tag"
+
+      - name: Validate theme artifacts
+        shell: pwsh
+        run: pwsh -File scripts/validate.ps1
+
+      - name: Extract release notes from CHANGELOG.md
+        id: notes
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $notesFile = Join-Path $env:RUNNER_TEMP "release-notes.md"
+          $body = ""
+          if (Test-Path -LiteralPath CHANGELOG.md) {
+            $content = Get-Content -LiteralPath CHANGELOG.md -Raw -Encoding UTF8
+            $escaped = [regex]::Escape($tag)
+            $pattern = "(?ms)^##\s+$escaped\b[^\r\n]*\r?\n(.*?)(?=^##\s+|\z)"
+            $m = [regex]::Match($content, $pattern)
+            if ($m.Success) {
+              $body = $m.Groups[1].Value.Trim()
+            }
+          }
+          if ([string]::IsNullOrWhiteSpace($body)) {
+            $body = "Release $tag of GitHub Strict Light for Obsidian."
+          }
+          [IO.File]::WriteAllText($notesFile, $body + "`n", [Text.UTF8Encoding]::new($false))
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "file=$notesFile"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body_path: ${{ steps.notes.outputs.file }}
+          files: |
+            theme.css
+            manifest.json

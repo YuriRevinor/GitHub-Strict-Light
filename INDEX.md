@@ -16,7 +16,7 @@
 | --- | --- | --- | --- |
 | 应用外壳层 | 浅色模式应用界面变量与非 Markdown UI 组件 | [ui-shell.md](docs/modules/ui-shell.md) | `src/00-header.css`、`src/ui/` |
 | Markdown 渲染层 | 独立实现的 GitHub Primer Light Default 排版与 Obsidian 扩展 | [markdown-renderer.md](docs/modules/markdown-renderer.md) | `src/markdown/` |
-| 构建与校验脚本 | 合并模块输出 `theme.css` 并执行静态一致性校验 | [构建与校验](README.md#构建与校验) | `scripts/build.ps1`、`scripts/validate.ps1` |
+| 构建与校验脚本 | 合并模块输出 `theme.css` 并执行静态一致性校验 | [构建与校验](README.zh-CN.md#构建与校验) | `scripts/build.ps1`、`scripts/validate.ps1` |
 
 ## 全局约束与术语
 

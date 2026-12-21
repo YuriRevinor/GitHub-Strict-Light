@@ -118,8 +118,8 @@ if (-not (Test-Path -LiteralPath $themePath)) {
     $tempOut = Join-Path ([IO.Path]::GetTempPath()) ("obsidian-gh-theme-check-{0}.css" -f [Guid]::NewGuid().ToString('N'))
     try {
         & (Join-Path $PSScriptRoot 'build.ps1') -OutputPath $tempOut | Out-Null
-        $actualText = [IO.File]::ReadAllText($themePath, [Text.UTF8Encoding]::new($false))
-        $expectedText = [IO.File]::ReadAllText($tempOut, [Text.UTF8Encoding]::new($false))
+        $actualText = [IO.File]::ReadAllText($themePath, [Text.UTF8Encoding]::new($false)).Replace("`r`n", "`n")
+        $expectedText = [IO.File]::ReadAllText($tempOut, [Text.UTF8Encoding]::new($false)).Replace("`r`n", "`n")
         if ($actualText -ne $expectedText) {
             Add-CheckError 'theme.css is out of sync with src/ (re-run scripts/build.ps1)'
         }
