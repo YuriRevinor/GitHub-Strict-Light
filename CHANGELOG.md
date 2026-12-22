@@ -2,6 +2,12 @@
 
 本文件记录 `GitHub Strict Light` 的主要版本变化。版本号遵循[语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## 0.1.1 - 2026-12-22
+
+### 修复
+
+- **表格斑马纹**：在 Reading View 与 Live Preview 中查看多列表格时，偶数列单元格曾继承 `--table-background` 的纯白背景，覆盖偶数行斑马纹导致只有奇数列显示底色。现在显式将 `--table-column-alt-background` 设为透明并补齐悬停背景变量，偶数行整行均正常显示 `#f6f8fa` 斑马纹。
+
 ## 0.1.0 - 2026-12-22
 
 首个公开版本，提供面向 Obsidian 的 GitHub Light Default 浅色主题。
