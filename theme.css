@@ -859,9 +859,12 @@ select:focus,
     --table-border-width: 1px;
     --table-border-color: var(--gh-border-default);
     --table-header-background: var(--gh-bg-default);
+    --table-header-background-hover: var(--gh-bg-default);
     --table-header-weight: 600;
     --table-row-alt-background: var(--gh-bg-muted);
+    --table-row-alt-background-hover: var(--gh-bg-muted);
     --table-row-background-hover: transparent;
+    --table-column-alt-background: transparent;
     --table-line-height: var(--gh-line-height);
     --table-white-space: normal;
     --table-column-max-width: none;
